@@ -1,9 +1,10 @@
-// --- KONFIGURASI SUPABASE & TOKEN ---
-const SUPABASE_URL = "https://zzljjmnchxeyvlctxzup.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_73i5X0x2pd_pnZ7FwcE3YQ_8Ftz7Ybg";
+// --- KONFIGURASI SUPABASE ---
+const SUPABASE_URL = "https://ndfeuudfiuqhasxjszfs.supabase.co"; // Ganti URL Supabase Anda
+const SUPABASE_ANON_KEY = "sb_publishable_Yl8OT1nfLTYqnErcBQrH_A_Tb97jmj_";          // Ganti Anon Key Supabase Anda
 
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// --- KONFIGURASI TOKEN USER ---
 const USER_TOKENS = {
   "OBS-001": { name: "DASHBOARD", role: "OBSERVER" },
   "JST4312": { name: "KAZUHIRO SHIMAZU", role: "OPERATOR" },
@@ -79,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function formatTimestamp(isoString) {
   if (!isoString) return "-";
+  
   const date = new Date(isoString);
   if (isNaN(date.getTime())) return isoString;
 
@@ -153,7 +155,7 @@ async function fetchDataAndRender() {
   try {
     const [planRes, achRes] = await Promise.all([
       supabase.from("plan_data").select("*"),
-      supabase.from("achievement_data").select("*").order("created_at", { ascending: false })
+      supabase.from("achievement_data").select("*")
     ]);
 
     if (planRes.error) throw planRes.error;
@@ -244,7 +246,7 @@ function renderOperatorHistory() {
     return;
   }
 
-  myHistory.forEach(item => {
+  myHistory.reverse().forEach(item => {
     const card = document.createElement("div");
     card.className = "history-card";
     card.innerHTML = `
@@ -254,7 +256,7 @@ function renderOperatorHistory() {
       </div>
       <div class="wo-card-body">
         <p><strong>Actual Qty:</strong> ${item.actual_qty} pcs</p>
-        <p><strong>Tanggal Input:</strong> ${formatTimestamp(item.created_at)}</p>
+        <p><strong>Tanggal Input:</strong> ${formatTimestamp(item.timestamp)}</p>
         ${item.catatan_scrap ? `<p><strong>Scrap:</strong> ${item.catatan_scrap}</p>` : ""}
         ${item.catatan_kendala ? `<p><strong>Kendala:</strong> ${item.catatan_kendala}</p>` : ""}
       </div>
@@ -302,7 +304,7 @@ async function handleOperatorSubmit(e) {
     nomor_mesin: document.getElementById("form-nomor-mesin").value,
     tipe_lensa: document.getElementById("form-tipe-lensa").value,
     siklus: document.getElementById("input-siklus").value,
-    actual_qty: parseInt(document.getElementById("input-actual-qty").value, 10) || 0,
+    actual_qty: parseInt(document.getElementById("input-actual-qty").value, 10),
     catatan_scrap: document.getElementById("input-catatan-scrap").value,
     catatan_kendala: document.getElementById("input-catatan-kendala").value
   };
@@ -310,14 +312,16 @@ async function handleOperatorSubmit(e) {
   try {
     const { error } = await supabase.from("achievement_data").insert([payload]);
 
-    if (error) throw error;
-
-    alert("Achievement berhasil disimpan!");
-    closeModal();
-    fetchDataAndRender();
+    if (error) {
+      alert("Gagal menyimpan data: " + error.message);
+    } else {
+      alert("Achievement berhasil disimpan!");
+      closeModal();
+      fetchDataAndRender();
+    }
   } catch (error) {
     console.error("Submit Error:", error);
-    alert("Terjadi kesalahan sistem: " + error.message);
+    alert("Terjadi kesalahan sistem.");
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Simpan Achievement";
@@ -347,7 +351,7 @@ function renderObserverDashboard() {
     let matchBagian = true;
 
     if (selectedDate && item.tanggal_produksi) {
-      matchDate = String(item.tanggal_produksi).startsWith(selectedDate);
+      matchDate = item.tanggal_produksi.startsWith(selectedDate);
     }
     if (selectedBagian) {
       matchBagian = item.bagian === selectedBagian;
@@ -359,9 +363,10 @@ function renderObserverDashboard() {
     let matchDate = true;
     let matchBagian = true;
 
-    if (selectedDate && item.created_at) {
-      matchDate = String(item.created_at).startsWith(selectedDate);
+    if (selectedDate && item.timestamp) {
+      matchDate = String(item.timestamp).startsWith(selectedDate);
     }
+
     if (selectedBagian) {
       matchBagian = item.bagian === selectedBagian;
     }
@@ -448,10 +453,10 @@ function renderDetailTable(achievementList) {
     return;
   }
 
-  achievementList.forEach(item => {
+  achievementList.slice().reverse().forEach(item => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${formatTimestamp(item.created_at)}</td>
+      <td>${formatTimestamp(item.timestamp)}</td>
       <td>${item.work_order || "-"}</td>
       <td>${item.nama_operator || "-"}</td>
       <td>${item.bagian || "-"}</td>
