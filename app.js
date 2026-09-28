@@ -187,12 +187,16 @@ function renderOperatorWOList() {
   const container = document.getElementById("wo-list-container");
   container.innerHTML = "";
 
-  const myWorkOrders = rawPlanData.filter(item => 
-    String(item.nama_operator).toLowerCase() === currentUser.name.toLowerCase()
-  );
+  // Filter WO: Sesuai Nama Operator DAN catatan_target HARUS 'active' (case-insensitive)
+  const myWorkOrders = rawPlanData.filter(item => {
+    const isMyName = String(item.nama_operator).toLowerCase() === currentUser.name.toLowerCase();
+    const isActive = String(item.catatan_target).toLowerCase().trim() === "active";
+    
+    return isMyName && isActive;
+  });
 
   if (myWorkOrders.length === 0) {
-    container.innerHTML = "<p>Tidak ada penugasan Work Order untuk Anda saat ini.</p>";
+    container.innerHTML = "<p>Tidak ada penugasan Work Order aktif untuk Anda saat ini.</p>";
     return;
   }
 
