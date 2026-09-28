@@ -2,7 +2,8 @@
 const SUPABASE_URL = "https://ndfeuudfiuqhasxjszfs.supabase.co"; // Ganti URL Supabase Anda
 const SUPABASE_ANON_KEY = "sb_publishable_Yl8OT1nfLTYqnErcBQrH_A_Tb97jmj_";          // Ganti Anon Key Supabase Anda
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Gunakan nama variabel 'supabaseClient' agar tidak bentrok dengan library 'supabase'
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // --- KONFIGURASI TOKEN USER ---
 const USER_TOKENS = {
@@ -154,9 +155,9 @@ function authenticateUser(token) {
 async function fetchDataAndRender() {
   try {
     const [planRes, achRes] = await Promise.all([
-      supabase.from("plan_data").select("*"),
-      supabase.from("achievement_data").select("*")
-    ]);
+  supabaseClient.from("plan_data").select("*"),
+  supabaseClient.from("achievement_data").select("*")
+  ]);
 
     if (planRes.error) throw planRes.error;
     if (achRes.error) throw achRes.error;
@@ -310,7 +311,7 @@ async function handleOperatorSubmit(e) {
   };
 
   try {
-    const { error } = await supabase.from("achievement_data").insert([payload]);
+    const { error } = await supabaseClient.from("achievement_data").insert([payload]);
 
     if (error) {
       alert("Gagal menyimpan data: " + error.message);
