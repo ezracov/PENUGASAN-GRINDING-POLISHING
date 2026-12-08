@@ -151,19 +151,47 @@ function authenticateUser(token) {
   fetchDataAndRender();
 }
 
+// Helper pagination agar tidak terpotong limit default 1000 baris Supabase
+async function fetchAllRows(tableName, orderByCol = "id", ascending = true) {
+  const pageSize = 1000;
+  let from = 0;
+  let allRows = [];
+
+  while (true) {
+    let query = supabaseClient
+      .from(tableName)
+      .select("*")
+      .range(from, from + pageSize - 1);
+
+    if (orderByCol) {
+      query = query.order(orderByCol, { ascending });
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+
+    if (!data || data.length === 0) break;
+
+    allRows = allRows.concat(data);
+
+    if (data.length < pageSize) break;
+
+    from += pageSize;
+  }
+
+  return allRows;
+}
+
 // --- FETCH DATA DARI SUPABASE ---
 async function fetchDataAndRender() {
   try {
-    const [planRes, achRes] = await Promise.all([
-  supabaseClient.from("plan_data").select("*"),
-  supabaseClient.from("achievement_data").select("*")
-  ]);
+    const [plans, achievements] = await Promise.all([
+      fetchAllRows("plan_data", "id", true),
+      fetchAllRows("achievement_data", "id", true)
+    ]);
 
-    if (planRes.error) throw planRes.error;
-    if (achRes.error) throw achRes.error;
-
-    rawPlanData = planRes.data || [];
-    rawAchievementData = achRes.data || [];
+    rawPlanData = plans || [];
+    rawAchievementData = achievements || [];
 
     if (currentUser.role === "OPERATOR") {
       observerView.classList.add("hidden");
@@ -251,7 +279,7 @@ function renderOperatorHistory() {
     return;
   }
 
-  myHistory.reverse().forEach(item => {
+  myHistory.slice().reverse().forEach(item => {
     const card = document.createElement("div");
     card.className = "history-card";
     card.innerHTML = `
