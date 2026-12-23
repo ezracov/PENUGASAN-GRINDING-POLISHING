@@ -1,187 +1,175 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aplikasi Penugasan Operator</title>
-  <link rel="stylesheet" href="style.css">
-  
-  <!-- CDN Supabase JS Client v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman - NMS</title>
+  <style>
+    :root {
+      --navy-dark: #0f172a;
+      --navy-primary: #1e3a8a;
+      --navy-light: #3b82f6;
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .notice-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      padding: 24px 20px;
+      color: #ffffff;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .card-body {
+      padding: 32px 24px;
+    }
+
+    .icon-wrapper {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-primary);
+    }
+
+    .icon-wrapper svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .notice-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
+
+    .notice-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .notice-text strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .info-box {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--navy-primary);
+      border-radius: 6px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding: 16px 24px;
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .card-body {
+        padding: 28px 20px;
+      }
+      .notice-title {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Screen Login Token -->
-  <div id="login-screen" class="screen-container">
-    <div class="login-card">
-      <h2>Sistem Penugasan Operator</h2>
-      <p>Masukkan Token Akses Anda</p>
-      <form id="login-form">
-        <input type="text" id="token-input" placeholder="Contoh: OPT-001" required>
-        <button type="submit" class="btn btn-primary">Masuk</button>
-      </form>
+  <div class="notice-card">
+    <div class="card-header">
+      <div class="brand-badge">Pemberitahuan Sistem</div>
+      <h1>NOWI Manufacturing System (NMS)</h1>
+    </div>
+
+    <div class="card-body">
+      <div class="icon-wrapper">
+        <!-- Ikon perpindahan / migrasi sistem -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+      </div>
+
+      <h2 class="notice-title">Laporan Telah Dipindahkan</h2>
+      
+      <p class="notice-text">
+        Akses <strong>Laporan Grinding &amp; Polishing</strong> kini telah resmi dipindahkan ke portal <strong>NMS</strong>.
+      </p>
+
+      <div class="info-box">
+        Silakan buka laporan melalui <strong>link akses (token) masing-masing</strong> yang telah dibagikan.
+      </div>
+    </div>
+
+    <div class="card-footer">
+      PT. Nagata Opto Works Indonesia &bull; Internal System Notice
     </div>
   </div>
 
-  <!-- Screen Utama Application -->
-  <div id="app-screen" class="screen-container hidden">
-    <!-- Header Topbar -->
-    <header class="topbar">
-      <div class="user-info">
-        <span id="user-name-display">Nama User</span>
-        <span id="user-role-badge" class="badge">ROLE</span>
-      </div>
-      <button id="logout-btn" class="btn btn-secondary btn-sm">Keluar</button>
-    </header>
-
-    <!-- Tampilan Role Operator (Mobile First) -->
-    <main id="operator-view" class="view-container hidden">
-      <div class="tab-navigation">
-        <button id="tab-wo-btn" class="tab-btn active">Penugasan Hari Ini</button>
-        <button id="tab-history-btn" class="tab-btn">Riwayat Saya</button>
-      </div>
-
-      <!-- Tab 1: List WO Penugasan -->
-      <section id="tab-wo-content" class="tab-content active">
-        <div id="wo-list-container" class="card-list">
-          <p class="loading-text">Memuat data penugasan...</p>
-        </div>
-      </section>
-
-      <!-- Tab 2: Riwayat Input Operator -->
-      <section id="tab-history-content" class="tab-content">
-        <div id="operator-history-container" class="card-list">
-          <p class="loading-text">Memuat riwayat input...</p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Tampilan Role Observer (Desktop First) -->
-    <main id="observer-view" class="view-container hidden">
-      <div class="observer-header">
-        <h2>Dashboard Ketercapaian Produksi</h2>
-        
-        <!-- Filter Controls -->
-        <div class="filter-bar">
-          <div class="filter-group">
-            <label for="filter-date">Tanggal Produksi:</label>
-            <input type="date" id="filter-date">
-          </div>
-          <div class="filter-group">
-            <label for="filter-bagian">Bagian:</label>
-            <select id="filter-bagian">
-              <option value="">-- Semua Bagian --</option>
-            </select>
-          </div>
-          <button id="btn-apply-filter" class="btn btn-primary">Terapkan Filter</button>
-        </div>
-      </div>
-
-      <!-- Summary Section -->
-      <section class="dashboard-section">
-        <h3>Ringkasan Ketercapaian (% Achievement)</h3>
-        <div class="table-responsive">
-          <table class="data-table" id="summary-table">
-            <thead>
-              <tr>
-                <th>Bagian</th>
-                <th>Tipe Lensa</th>
-                <th>Total Plan Qty</th>
-                <th>Total Actual Qty</th>
-                <th>% Ketercapaian</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Dynamic Rows -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Detail Log Section -->
-      <section class="dashboard-section">
-        <h3>Log Input Achievement Keseluruhan</h3>
-        <div class="table-responsive">
-          <table class="data-table" id="detail-table">
-            <thead>
-              <tr>
-                <th>Timestamp</th>
-                <th>Work Order</th>
-                <th>Nama Operator</th>
-                <th>Bagian</th>
-                <th>No. Mesin</th>
-                <th>Tipe Lensa</th>
-                <th>Siklus</th>
-                <th>Actual Qty</th>
-                <th>Catatan Scrap</th>
-                <th>Catatan Kendala</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Dynamic Rows -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Modal Form Input Operator -->
-  <div id="wo-input-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Input Hasil Produksi</h3>
-        <button id="modal-close-btn" class="close-btn">&times;</button>
-      </div>
-      <form id="operator-input-form">
-        <input type="hidden" id="form-wo-id">
-        <input type="hidden" id="form-bagian">
-        <input type="hidden" id="form-nomor-mesin">
-        <input type="hidden" id="form-tipe-lensa">
-
-        <!-- Informational Readonly Details -->
-        <div class="form-info-box">
-          <p><strong>Work Order:</strong> <span id="info-wo"></span></p>
-          <p><strong>Tipe Lensa:</strong> <span id="info-lensa"></span></p>
-          <p><strong>No. Mesin:</strong> <span id="info-mesin"></span> | <strong>Plan Qty:</strong> <span id="info-plan"></span></p>
-          <p><strong>Pencapaian Saat Ini:</strong> <span id="info-progress" style="font-weight: bold; color: #2563eb;"></span></p>
-          <p><strong>Catatan Target:</strong> <span id="info-catatan-target"></span></p>
-        </div>
-
-        <!-- Input Fields -->
-        <div class="form-group">
-          <label for="input-siklus">Siklus *</label>
-          <select id="input-siklus" required>
-            <option value="SETTING SELESAI">SETTING SELESAI</option>
-            <option value="PRODUKSI">PRODUKSI</option>
-            <option value="REPAIR">REPAIR</option>
-            <option value="RWK">RWK</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="input-actual-qty">Actual Qty *</label>
-          <input type="number" id="input-actual-qty" min="0" required placeholder="0">
-        </div>
-
-        <div class="form-group">
-          <label for="input-catatan-scrap">Catatan Scrap</label>
-          <textarea id="input-catatan-scrap" rows="3" placeholder="Rincian barang scrap (opsional)..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="input-catatan-kendala">Catatan Kendala</label>
-          <textarea id="input-catatan-kendala" rows="3" placeholder="Hambatan/kendala mesin/proses (opsional)..."></textarea>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Batal</button>
-          <button type="submit" id="modal-submit-btn" class="btn btn-primary">Simpan Achievement</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
 </body>
 </html>
